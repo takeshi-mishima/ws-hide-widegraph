@@ -17,6 +17,7 @@ WSJT-Xはメインウインドウとワイドグラフの2つのウインドウ�
 - ワイドグラフは画面に表示されたままです。消えるのはタスクバーのボタンだけです。
 - WSJT-X本体とその設定は変更しません。
 - 常駐中にWSJT-Xを起動・再起動しても、自動で対応します。
+- `--rig-name` で名前を分けて複数起動している場合も、アイコンは別々に表示され、それぞれ1クリックでメインウインドウが前面に来ます。
 
 ## 必要なもの
 
@@ -57,7 +58,6 @@ python ws_hide_widegraph.pyw --stop
 
 ## 制限
 
-- 同じexeでWSJT-Xを複数起動すると、メインウインドウ同士が1つのアイコンにまとまるため、サムネイルの選択が必要です。別々のフォルダーにインストールしたWSJT-Xを使い、アイコンが分かれていれば、それぞれ1クリックで切り替わります。
 - タスクマネージャーで強制終了すると、ボタンは消えたままになります。スクリプトを起動し直してから `--stop` を実行するか、WSJT-Xを再起動すると戻ります。
 - JTDXなどの派生ソフトでは動作を確認していません。
 
@@ -90,6 +90,7 @@ WSJT-X has two windows, the main window and the Wide Graph. Clicking its taskbar
 - The Wide Graph stays on the screen. Only its taskbar button is removed.
 - WSJT-X and its settings are not modified.
 - WSJT-X can be started or restarted while the script is running.
+- Multiple instances started with different `--rig-name` values keep separate taskbar icons, and one click on each brings its main window to the front.
 
 ### Requirements
 
@@ -124,7 +125,6 @@ Messages shown by the script are in Japanese.
 
 ### Limitations
 
-- If you run several instances from the same exe, their main windows share one taskbar icon, so you still have to pick a thumbnail. Instances installed in separate folders that have their own icons work with one click each.
 - If you kill the script from Task Manager, the button stays hidden. Start the script again and run `--stop`, or restart WSJT-X.
 - Not tested with JTDX or other derivatives.
 

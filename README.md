@@ -7,11 +7,11 @@ WSJT-Xのワイドグラフのボタンだけを、Windowsのタスクバーか�
 
 ## 何が変わるか
 
-WSJT-Xはメインウインドウとワイドグラフの2つのウインドウを持つため、タスクバーのアイコンをクリックしてもサムネイルが出るだけで、メインウインドウを出すにはもう1回クリックが必要です。
+WSJT-Xはメインウインドウとワイドグラフの2つのウインドウを持ちます。Windows 11のタスクバーの設定で「タスク バーのボタンをまとめラベルを非表示にする」が「常時」(初期設定)になっていると、タスクバーのアイコンをクリックしてもサムネイルが出るだけで、メインウインドウを出すにはもう1回クリックが必要です。
 
 | | メインウインドウを前面に出す操作 |
 |---|---|
-| 通常 | アイコンをクリック → サムネイルをクリック |
+| スクリプトなし | アイコンをクリック → サムネイルをクリック |
 | このスクリプトの常駐中 | アイコンをクリック |
 
 - ワイドグラフは画面に表示されたままです。消えるのはタスクバーのボタンだけです。
@@ -86,7 +86,7 @@ A small background script for Windows that removes only the WSJT-X Wide Graph bu
 
 ### Why
 
-WSJT-X has two windows, the main window and the Wide Graph. Clicking its taskbar icon therefore only shows thumbnails, and a second click is needed to reach the main window. With this script running, one click is enough.
+WSJT-X has two windows, the main window and the Wide Graph. When the Windows 11 taskbar setting "Combine taskbar buttons and hide labels" is set to "Always" (the default), clicking the WSJT-X taskbar icon only shows thumbnails, and a second click is needed to reach the main window. With this script running, one click is enough.
 
 - The Wide Graph stays on the screen. Only its taskbar button is removed.
 - The Fast Graph, shown instead of the Wide Graph in modes such as MSK144, is handled too.

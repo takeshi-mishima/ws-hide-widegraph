@@ -1,6 +1,7 @@
 """
 ws_hide_widegraph.pyw
 WS (WSJT-X) のワイドグラフのボタンだけをタスクバーから消す常駐スクリプト。
+MSK144 などで表示される Fast Graph にも対応(以下、まとめてワイドグラフと呼ぶ)。
 WS のアイコンを1クリックすれば、必ずメインウインドウが前面に来るようになる。
 
 使い方:
@@ -19,7 +20,7 @@ from ctypes import wintypes
 
 # ---- 設定 -------------------------------------------------------------
 PROCESS_NAMES = {"ws.exe", "wsjtx.exe"}   # 対象プロセス(小文字)
-TITLE_SUFFIX = " - Wide Graph"            # 対象ウインドウのタイトル末尾
+TITLE_SUFFIXES = (" - Wide Graph", " - Fast Graph")  # 対象ウインドウのタイトル末尾
 INTERVAL_SEC = 2                          # 確認間隔(秒)
 # -----------------------------------------------------------------------
 
@@ -94,7 +95,7 @@ def find_wide_graphs():
         if user32.IsWindowVisible(hwnd):
             buf = ctypes.create_unicode_buffer(256)
             user32.GetWindowTextW(hwnd, buf, len(buf))
-            if (buf.value.endswith(TITLE_SUFFIX)
+            if (buf.value.endswith(TITLE_SUFFIXES)
                     and process_name(hwnd) in PROCESS_NAMES):
                 found.append((hwnd, buf.value))
         return True
